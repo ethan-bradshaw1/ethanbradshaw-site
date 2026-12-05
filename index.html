@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Bradshaw</title>
+<meta name="description" content="Ethan Bradshaw: content producer, videographer and editor. I am a hands-on content producer running global brand content at Red Bull HQ. My productions have earned 275M+ views.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, outdoorsy, confident: the Wasatch at four times of day
+   IDEA V4's story opening, then the work: a sliding row of phones, long-form films, a wall of stills
+   PICTURE full-bleed film hero; five phones in a row with the centred one playing and its title set large above
+   COLOUR pine green, sandstone, bone, night
+   TYPE Antonio condensed capitals with small light words tucked in, Figtree for reading
+   LAYOUT pill nav; hero with chapter cards; word-fill statement; social row; long form; stills; about; contact */
+:root{--pine:#16301f;--pine2:#21422c;--sand:#c4532b;--bone:#efe7da;--night:#121110;--ink:#1a1714;--cream:#f7f2ea;--soft:#6e665c;--line:#1a171426;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bone);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.cap{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:.92;margin:0}
+.cap small{font-weight:300;font-size:.42em;letter-spacing:.02em;vertical-align:.55em;margin:0 .12em}
+.band{padding:clamp(64px,9vw,130px) max(4vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.kick{font:600 13px Figtree,sans-serif;letter-spacing:.06em;display:inline-flex;gap:10px;align-items:center;margin-bottom:22px}
+.kick b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid currentColor;font-size:12px}
+.pillbtn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 6px 0 20px;border-radius:99px;background:var(--cream);color:var(--ink);text-decoration:none;font-weight:600;border:0}
+.pillbtn i{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-style:normal}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:36px}
+.head p{margin:12px 0 0;max-width:46ch;font-size:17px}
+h2.cap{font-size:clamp(46px,7vw,108px)}
+
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:4px;background:#1a1714cc;backdrop-filter:blur(12px);color:var(--cream);border-radius:99px;padding:5px;max-width:calc(100% - 24px)}
+.nav a{text-decoration:none;font-size:13px;font-weight:600;padding:9px 14px;border-radius:99px;white-space:nowrap}
+.nav a:hover{background:#ffffff1a}
+.nav .mark{background:var(--sand);padding:6px 14px;display:flex;align-items:center;gap:8px}
+.nav .mark svg{width:22px;height:16px;fill:currentColor}
+
+/* hero (from V4) */
+.hero{position:relative;height:min(100svh,940px);min-height:600px;color:var(--cream);overflow:hidden;background:var(--night)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0000 60%),linear-gradient(#0000 55%,#000c)}
+.hero .in{position:absolute;z-index:1;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero h1{font-size:clamp(56px,9vw,150px);line-height:1.12}
+.hero p{max-width:36ch;margin:18px 0 22px;font-size:18px;color:#efe7dacc}
+.chap{display:flex;gap:10px}
+.chap a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;width:210px;text-decoration:none;background:#00000059;backdrop-filter:blur(8px);border-radius:10px;padding:6px;font-size:13px;line-height:1.3}
+.chap img{width:64px;height:48px;object-fit:cover;border-radius:6px}
+.chap b{display:block;font-size:12px;opacity:.7}
+.fill{background:var(--night);color:#efe7da33}
+.fill p{font-family:Antonio,sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(34px,5.4vw,84px);line-height:1;margin:0 auto;max-width:20ch;text-align:center}
+.fill span{transition:color .3s}
+.fill span.on{color:var(--cream)}
+.fill span.hot.on{color:var(--sand)}
+
+/* social row */
+.social{background:var(--night);color:var(--cream);padding:clamp(40px,4vw,60px) 0 clamp(40px,5vw,64px)}
+.social .head{padding:0 max(4vw,16px);margin-bottom:0;align-items:center}.social h2.cap{font-size:clamp(36px,4.4vw,64px)}.social .kick{margin-bottom:12px}
+.social .head p{color:#efe7da99}
+.now{text-align:center;padding:clamp(14px,2vw,24px) max(4vw,16px) 0}.now .line{display:flex;justify-content:center;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:8px}
+.now h3{font-family:Antonio,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(30px,3.8vw,60px);line-height:.9;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.now p{margin:0;color:#efe7da99;font-size:16px}
+.now p b{color:var(--sand);font-weight:700}
+.now .igbig{display:inline-flex;align-items:center;gap:6px;min-height:36px;color:var(--cream);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#efe7da66}.now .igbig:hover{color:var(--sand)}.now .snd{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #efe7da44;background:none;color:var(--cream);font-size:14px;font-weight:600}.now .snd[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.now .igbig svg{width:16px;height:16px;fill:currentColor}
+.rowwrap{position:relative}.row{--g:12px;--w:clamp(160px,calc(100vw / 4.4),440px);display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 10px;scrollbar-width:none;cursor:grab}
+.row::-webkit-scrollbar{display:none}
+.reel{flex:0 0 var(--w);scroll-snap-align:center;position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;cursor:pointer;transform:scale(.96);opacity:.8;transition:transform .35s,opacity .35s}
+.reel.on{transform:scale(1);opacity:1;box-shadow:0 0 0 3px var(--sand),0 30px 60px -20px #000}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.reel::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(#0000,#000a);pointer-events:none}
+.reel .tag{position:absolute;z-index:1;left:14px;bottom:14px;right:14px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000;line-height:1.25}
+.reel .ig{position:absolute;z-index:2;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:99px;background:#0000008c;backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:600;text-decoration:none}
+.reel .ig:hover{background:var(--sand)}
+.reel .ig:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.reel .ig svg{width:14px;height:14px;fill:currentColor;flex:none}
+.ctl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:6px;padding:0 16px}.ctl button{min-width:48px;height:48px;border-radius:99px;border:1px solid #efe7da44;background:none;color:var(--cream);font-size:18px;padding:0 16px}.ctl button:hover{border-color:var(--cream)}.ctl .snd{font-size:14px;font-weight:600}.ctl .snd[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+
+/* long form (from V1) */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #1a171444;background:transparent;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;align-items:start}
+.film{all:unset;display:flex;flex-direction:column;align-self:start;cursor:pointer;border-radius:8px}
+.film:focus-visible{outline:3px solid var(--sand);outline-offset:6px}
+.film.big{grid-column:1/-1}
+.film .pic{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#222}
+.film.big .pic{aspect-ratio:2.2/1}
+.film img,.film video{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.film:hover img{transform:scale(1.03)}
+.film .play{position:absolute;left:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
+.film .play::after{content:"";border-left:14px solid var(--ink);border-block:9px solid transparent;margin-left:4px}
+.film .meta{margin-top:14px}
+.film h3{font-family:Antonio,sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1;margin:0}
+.film .who{display:block;font-size:14px;color:var(--soft);font-weight:600;margin-bottom:6px}.film .live{position:absolute;top:14px;left:14px;background:#000a;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.film p{margin:6px 0 0;color:var(--soft);max-width:62ch;font-size:15.5px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:1px}
+
+/* stills (from V1) */
+.stills{background:#ffffff;color:var(--ink)}
+.stills .head p{color:var(--soft)}
+.masonry{columns:4 240px;column-gap:14px}
+.masonry button{all:unset;display:block;margin:0 0 14px;break-inside:avoid;cursor:zoom-in;border-radius:4px;overflow:hidden}
+.masonry button:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.masonry img{width:100%;height:auto;transition:transform .5s}
+.masonry button:hover img{transform:scale(1.03)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,6vw,96px)}
+.about p{font-size:18px;max-width:60ch;margin:0 0 18px}
+.about .lede{font-size:clamp(22px,2.4vw,28px);line-height:1.35;font-weight:500}
+dl{margin:0;align-self:end}
+dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+dt{color:var(--soft);font-size:15px;font-weight:600}
+dd{margin:0}
+
+/* contact (from V4) */
+.end{background:var(--pine2);color:var(--cream);text-align:center;overflow:hidden}
+.end h2{font-size:clamp(64px,13vw,220px)}
+.end .mail{display:inline-block;margin-top:24px;font-size:clamp(20px,2.4vw,30px);font-weight:700;overflow-wrap:anywhere}
+.end .links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
+.end .links a,.end .links button{border:1px solid #efe7da55;border-radius:99px;padding:10px 18px;text-decoration:none;font-weight:600;background:none;color:var(--cream)}
+.end svg{display:block;width:100%;height:auto;margin-top:clamp(40px,6vw,80px);opacity:.25}
+footer{background:var(--pine2);color:#efe7da99;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 max(4vw,16px) 22px;font-size:14px}
+
+dialog{border:0;padding:0;background:#000;color:#fff;max-width:94vw;max-height:94vh;border-radius:14px;overflow:auto}
+dialog::backdrop{background:#000e}
+.lbm iframe,.lbm video.wide{width:min(1120px,94vw);aspect-ratio:16/9;border:0;display:block}
+.lbm img{max-height:88vh;max-width:94vw;object-fit:contain}
+.lbb{padding:14px 18px 18px;display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+.lbb:empty{display:none}
+.lbb p{margin:4px 0 0;color:#bbb;max-width:70ch}
+.x{position:absolute;top:8px;right:8px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:22px}
+.ver{position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:2px;background:#111c;backdrop-filter:blur(8px);padding:4px;border-radius:99px;font:600 12px Figtree,sans-serif}
+.ver a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:99px}
+.ver a[aria-current=page]{background:#fff;color:#111}
+
+@media(max-width:980px){.hero .in{grid-template-columns:minmax(0,1fr)}.chap{overflow-x:auto}.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.nav a:not(.mark){padding:9px 8px;font-size:12px}.nav .hide{display:none}.chap a{width:180px;flex:none}.hero .in{bottom:60px}.row{--w:52vw}.films{grid-template-columns:minmax(0,1fr)}.film.big .pic{aspect-ratio:16/9}.masonry{columns:2}dl div{grid-template-columns:minmax(0,1fr);gap:2px}footer{padding-bottom:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="#social">Social</a><a href="#longform">Long form</a>
+  <a href="#top" class="mark" aria-label="Ethan Bradshaw home"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M0 16 7 4l3 5 4-9 8 16z"/></svg>EB</a>
+  <a href="#stills">Stills</a><a href="#about" class="hide">About</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero" id="top">
+  <video src="media/40-years-of-red-bull.mp4" poster="media/lf-7d51133b.jpg" muted loop playsinline autoplay aria-hidden="true"></video>
+  <div class="in">
+    <div>
+      <h1 class="cap">Ethan<br>Bradshaw</h1>
+      <p>Filmmaker, editor and producer from the Wasatch. I film riders, cans and the moments in between, then cut them for the feed.</p>
+      <a class="pillbtn" href="#social">See the work <i>↓</i></a>
+    </div>
+  </div>
+</header>
+
+<section class="band fill" id="fill">
+  <p id="fillText">I chase the moments in between, cut them for the feed, and watch them travel further than anyone expected.</p>
+</section>
+
+<section class="social" id="social">
+  <div class="head">
+    <div><span class="kick"><b>01</b>Social</span><h2 class="cap">Social</h2></div>
+    <p>I write, shoot, direct and edit all forms of content for social and long form brand campaigns.</p>
+  </div>
+  <div class="now"><h3 id="nowTitle" aria-live="polite">1 Door is Real</h3><div class="line"><p id="nowSub"></p><a class="igbig" id="nowIg" href="https://www.instagram.com/p/DM91yqOiFAc/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/></svg>Watch on Instagram ↗</a></div></div>
+  <div class="rowwrap">
+    <div class="row" id="row" tabindex="0" aria-label="Social videos. Use left and right arrow keys."></div>
+  </div>
+  <div class="ctl">
+    <button type="button" id="prev" aria-label="Previous video">←</button>
+    <button type="button" class="snd" id="snd" aria-pressed="false">Sound on</button>
+    <button type="button" id="next" aria-label="Next video">→</button>
+  </div>
+</section>
+
+<section class="band" id="longform">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick"><b>02</b>Long form</span><h2 class="cap">Long <small>form</small></h2><p>I have worked on major global campaigns such as Red Bull Wings Cup and led content production for the Fezzari to Ari Bikes rebrand.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by client"></div>
+    </div>
+    <div class="films" id="films"></div>
+  </div>
+</section>
+
+<section class="band stills" id="stills">
+  <div class="wrap">
+    <div class="head"><div><span class="kick"><b>03</b>Stills</span><h2 class="cap">Stills</h2></div></div>
+    <div class="masonry" id="masonry"></div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <span class="kick"><b>04</b>About</span>
+      <h2 class="cap" style="margin-bottom:28px">About</h2>
+      <p class="lede">Eight years with Red Bull and the cycling/ outdoor industry. From starting as a Student Brand Manager at Red Bull US to now leading global brand content at Red Bull HQ.</p>
+      <p>I own large productions end to end: managing budgets up to €1M and hiring/directing production companies. I have worked on major global campaigns such as Red Bull Wings Cup and led content production for the Fezzari to Ari Bikes rebrand.</p>
+      <p>I write, shoot, direct and edit all forms of content for social and long form brand campaigns.</p>
+    </div>
+    <dl>
+      <div><dt>Now</dt><dd>Running global brand content at Red Bull HQ</dd></div>
+      <div><dt>Views</dt><dd>275M+</dd></div>
+      <div><dt>Budgets</dt><dd>Up to €1M</dd></div>
+      <div><dt>Campaigns</dt><dd>Red Bull Wings Cup · Fezzari to Ari Bikes rebrand</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band end" id="contact">
+  <span class="kick"><b>05</b>Contact</span>
+  <h2 class="cap">Contact</h2>
+  <a class="mail" href="mailto:ethanbradshawphoto@gmail.com" id="mail">ethanbradshawphoto@gmail.com</a>
+  <div class="links"><button type="button" id="copy">Copy email</button><a href="tel:+18014049332">801 404 9332</a><a href="https://www.instagram.com/ethan.bradshaww/" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/ethan-bradshaw-2140b7150" rel="noopener">LinkedIn</a></div>
+  <svg viewBox="0 0 1200 160" aria-hidden="true" fill="none" stroke="#efe7da" stroke-width="2"><path d="M0 150 L120 70 L180 110 L300 20 L380 90 L450 60 L560 140 L650 50 L720 95 L820 15 L930 100 L1010 65 L1100 120 L1200 80"/><path d="M0 160 L160 120 L260 140 L400 100 L520 150 L700 110 L860 145 L1000 115 L1200 140" opacity=".6"/></svg>
+</section>
+<footer><span>© <span id="yr">2026</span> Ethan Bradshaw</span><span>Photo · Video · Production</span></footer>
+
+<dialog id="lb" aria-label="Viewer"><button class="x" id="lbX" type="button" aria-label="Close">×</button><div class="lbm" id="lbM"></div><div class="lbb" id="lbB"></div></dialog>
+
+<script>
+{
+/* ---------- content ---------- */
+const SOCIAL = [
+  {id:"445933a0", ig:"https://www.instagram.com/reels/DSKFkTrAo8f/", title:"Designing an F1 Helmet", views:8e6, likes:280e3},
+  {id:"05b18fbc", ig:"https://www.instagram.com/reels/DSNq2ZwgvZs/", title:"Tetris on Drones", views:8.3e6, likes:281e3},
+  {id:"af0ecb32", ig:"https://www.instagram.com/p/DM91yqOiFAc/", title:"1 Door is Real", views:244e6, likes:2.3e6, note:"combined"},
+  {id:"1c1c365b", ig:"https://www.instagram.com/reel/DeeofFUCueA/", title:"Red Bull Fridge Giveaway", views:3.5e6, likes:60e3},
+  {id:"38594b80", ig:"https://www.instagram.com/reel/Dd_AWZ4hW4Y/", title:"Red Bull Wings Cup", views:3.2e6, likes:57e3},
+  {id:"ecaed547", ig:"https://www.instagram.com/p/DNAZLMPCvGZ/", title:"Fabio Wibmer's Hero Can", views:3e6, likes:55e3},
+  {id:"2103a832", ig:"https://www.instagram.com/reels/DX9vBJ2FbJv/", title:"McDonald's × Red Bull", views:2.4e6, likes:213e3},
+  {id:"7ea61d6f", ig:"https://www.instagram.com/p/DcvNMuMC4bx/", title:"EAFC Hero Can Reveal", views:2e6, likes:16.8e3},
+  {id:"1d142408", ig:"https://www.instagram.com/p/DM77IroCifB/", title:"Red Bull Tetris Hero Can", views:1.5e6, likes:51e3},
+  {id:"c18c03c3", ig:"https://www.instagram.com/p/DdimSc0NnqO/", title:"Drift Mini at McDonald's", views:1e6, likes:43e3},
+  {id:"db82184b", ig:"https://www.instagram.com/reels/DSNq2ZwgvZs/", title:"FPV Drone Challenge"},
+  {id:"4d2ebee5", ig:"https://www.instagram.com/reels/DR1fIRBifac/", title:"Aluminum Bottle Reveal"}
+];
+const COLORS = {"Red Bull":"var(--sand)","Ari Bikes":"#5f7a3a","ENVE":"#33506b","Other":"#8a6a3a"};
+const FILMS = [
+  {title:"40 Years of Red Bull", client:"Red Bull", role:"Production, edit producer, motion graphics producer", poster:"media/lf-7d51133b.jpg", file:"media/40-years-of-red-bull.mp4", desc:"Celebrating 40 years of selling cans: the best moments in Red Bull's history, from the very first can sold in Austria to a global brand selling billions worldwide."},
+  {title:"Nebo Peak launch", client:"Ari Bikes", role:"Film, edit, production", yt:"I7KhapmWj50", desc:"Launch video for the all-new Nebo Peak, a lightweight all-mountain and trail e-bike."},
+  {title:"MOG: the Mother of Gravel", client:"ENVE", role:"Film, edit, production", yt:"n5q_1--D3Os", desc:"Part of the launch campaign for ENVE's first gravel bike, proving the MOG is the most versatile gravel bike on the market."},
+  {title:"Tetris in the Sky", client:"Red Bull", role:"Production, edit producer", poster:"media/lf-9781c287.jpg", file:"media/lf-9781c287.mp4", desc:"Documentary. Drone expert Kris Vloemans explains the challenges of creating the first official live playable Tetris game in the sky for the Red Bull Tetris World Final in Dubai."},
+  {title:"Introducing the Explorer Peak", client:"Ari Bikes", role:"Film, production", yt:"R0GHSfFZhXg", desc:"Ari Bikes launches the all-new Explorer, an e-fat bike designed for year-round adventures."},
+  {title:"Fezzari to Ari", client:"Ari Bikes", role:"Film, edit, production", yt:"OJoUN8syPqE", desc:"The film that launched a full rebrand, explaining the move from Fezzari to Ari and the plans for the brand's future."},
+  {title:"MPWR brand film", client:"Other", who:"MPWR", role:"Film, edit, production", poster:"media/lf-9932b71a.jpg", file:"media/lf-9932b71a.mp4", desc:"MPWR's mission and values, made to inspire people to join the team and build a better future through solar."},
+  {title:"Seek Your Summit: The Suncrest", client:"Ari Bikes", role:"Film, edit, production", yt:"BxqVzqfNczI", desc:"Announcing Ari's all-new road bike, the Suncrest."},
+  {title:"Kyle and Rachel Strait join Ari", client:"Ari Bikes", role:"Film, edit, production", yt:"aTp0t-lso34", desc:"Ari welcomes freeride legends Kyle and Rachel Strait, a husband-and-wife duo with a string of victories behind them."},
+  {title:"Melee Dreambuild", client:"ENVE", role:"Film, edit, production", yt:"63jtrRlMPes", desc:"A satisfying ASMR build of the ultimate dream bike, ENVE's Melee. Over 55k views."},
+  {title:"ENVE Gravity Tour", client:"ENVE", role:"Film, edit, production", yt:"Y68ybNEotRc", desc:"ENVE's top freeride athletes on a road trip to ride the gnarliest trails Utah has to offer."},
+  {title:"Akin, feat. Alex Nadeau", client:"Other", who:"Sno-Go", role:"Film, edit, production", yt:"i4awvONbbf4", desc:"A short film for Sno-Go about their professional rider, Alex Nadeau."},
+  {title:"Kona Volcano Gravel Ride", client:"Other", who:"Gravel film", role:"Film, edit, production", yt:"fH5T_XfBHfw", desc:"An 80-mile gravel ride around the mighty Mauna Kea volcano in Kona, Hawaii."}
+];
+/* Stills: the photos from the old site that live in the Drive content folder, in the old site's order */
+const STILLS = [["p01.jpg",1800,1200],["p02.jpg",1440,1800],["p03.jpg",1800,1350],["p57.jpg",1440,1800],["p04.jpg",1440,1800],["p05.jpg",1800,1350],["p06.jpg",1800,1350],["p07.jpg",1800,1200],["p58.jpg",1440,1800],["p08.jpg",1800,1200],["p59.jpg",1440,1800],["p60.jpg",1440,1800],["p09.jpg",1350,1800],["p61.jpg",1600,1067],["p10.jpg",1800,1200],["p62.jpg",1440,1800],["p11.jpg",1800,1286],["p63.jpg",1600,1067],["p12.jpg",1800,1201],["p13.jpg",1800,1200],["p64.jpg",1600,1067],["p14.jpg",1200,1800],["p15.jpg",1800,1200],["p16.jpg",1440,1800],["p65.jpg",1200,1800],["p66.jpg",1600,1067],["p17.jpg",1800,1350],["p18.jpg",1350,1800],["p67.jpg",1800,1200],["p19.jpg",1800,1200],["p20.jpg",1800,1241],["p21.jpg",1200,1800],["p22.jpg",1012,1800],["p23.jpg",1800,1350],["p68.jpg",1600,1067],["p24.jpg",1800,1200],["p69.jpg",1440,1800],["p70.jpg",1600,1067],["p25.jpg",1200,1800],["p71.jpg",1600,1067],["p72.jpg",1600,1067],["p26.jpg",1800,1200],["p27.jpg",1800,1200],["p73.jpg",1600,1067],["p28.jpg",1200,1800],["p74.jpg",1600,1067],["p75.jpg",1600,1067],["p76.jpg",1200,1800],["p77.jpg",1440,1800],["p29.jpg",1800,1200],["p30.jpg",1800,1200],["p31.jpg",1800,1200],["p78.jpg",1600,1200],["p79.jpg",1013,1800],["p32.jpg",1800,1200],["p33.jpg",1200,1800],["p34.jpg",1080,1350],["p35.jpg",1200,1800],["p80.jpg",1600,1067],["p81.jpg",1440,1800],["p36.jpg",1800,1200],["p82.jpg",1600,1067],["p83.jpg",1600,1067],["p37.jpg",1200,1800],["p38.jpg",1800,1200],["p39.jpg",1440,1800],["p40.jpg",750,1334],["p84.jpg",1600,1067],["p41.jpg",1800,1200],["p85.jpg",1600,1067],["p86.jpg",1440,1800],["p87.jpg",1200,1800],["p42.jpg",1800,1200],["p43.jpg",1800,1440],["p44.jpg",1800,1200],["p45.jpg",1800,1200],["p46.jpg",1350,1800],["p88.jpg",1200,1800],["p89.jpg",1600,1067],["p47.jpg",1800,1200],["p48.jpg",1800,1200],["p90.jpg",1600,1067],["p91.jpg",1600,1067],["p92.jpg",1200,1800],["p49.jpg",1800,1200],["p50.jpg",1800,1350],["p51.jpg",1350,1800],["p52.jpg",1350,1800],["p53.jpg",1800,1350],["p93.jpg",1600,1200],["p54.jpg",1200,1800],["p55.jpg",1200,1800],["p56.jpg",1800,1350],["p94.jpg",1439,1800]].map(([f, w, h]) => ({src: "photos/" + f, w, h}));
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const big = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, "") + "M" : (Math.round(n / 100) / 10) + "k";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- word fill ---------- */
+const ft = $("#fillText"), hot = ["moments", "travel"];
+ft.innerHTML = ft.textContent.split(" ").map(w => `<span class="${hot.some(h => w.toLowerCase().startsWith(h)) ? "hot" : ""}">${esc(w)}</span> `).join("");
+const words = [...ft.querySelectorAll("span")];
+function fillUpdate() {
+  const r = $("#fill").getBoundingClientRect();
+  const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height * .9)));
+  const n = Math.round(p * words.length);
+  words.forEach((w, i) => w.classList.toggle("on", i < n));
+}
+addEventListener("scroll", fillUpdate, {passive: true}); fillUpdate();
+
+/* ---------- social row: infinite loop, centred reel plays ---------- */
+const row = $("#row"), N = SOCIAL.length, COPIES = 5, MID = Math.floor(COPIES / 2);
+const card = (c, k) => `<div class="reel" data-k="${k}" role="group" aria-label="${esc(c.title)}"><img src="media/${c.id}.jpg" alt="" loading="lazy"><span class="tag">${c.views ? esc(big(c.views)) + " views" : "Red Bull"}</span><a class="ig" href="${esc(c.ig)}" target="_blank" rel="noopener" tabindex="${k >= MID * N && k < (MID + 1) * N ? 0 : -1}" aria-label="Open ${esc(c.title)} on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/></svg>View post</a></div>`;
+let html = "";
+for (let r = 0; r < COPIES; r++) SOCIAL.forEach((c, i) => { html += card(c, r * N + i); });
+row.innerHTML = html;
+const reels = [...row.children];
+let cur = -1, muted = true, rowVisible = false, vid = null;
+const dataIdx = k => ((k % N) + N) % N;
+function setActive(k) {
+  if (k === cur) return;
+  if (vid) { vid.remove(); vid = null; }
+  if (cur >= 0) reels[cur].classList.remove("on");
+  reels[k].classList.add("on");
+  cur = k;
+  const c = SOCIAL[dataIdx(k)];
+  $("#nowTitle").textContent = c.title;
+  $("#nowSub").innerHTML = c.views ? `<b>${esc(big(c.views))} views</b> · ${esc(big(c.likes))} likes${c.note ? " (" + esc(c.note) + ")" : ""} · Red Bull` : "Red Bull · social cut";
+  const ig = $("#nowIg"); ig.href = c.ig; ig.setAttribute("aria-label", `Watch ${c.title} on Instagram`);
+  vid = document.createElement("video");
+  Object.assign(vid, {src: `media/${c.id}.mp4`, poster: `media/${c.id}.jpg`, muted, loop: true, playsInline: true});
+  vid.setAttribute("playsinline", "");
+  reels[k].insertBefore(vid, reels[k].querySelector(".tag"));
+  if (rowVisible && !reduce) vid.play().catch(() => {});
+}
+const offsetFor = k => reels[k].offsetLeft - (row.clientWidth - reels[k].offsetWidth) / 2;
+function nearest() {
+  const mid = row.scrollLeft + row.clientWidth / 2;
+  let best = 0, d = 1e9;
+  reels.forEach((r, k) => { const dd = Math.abs(r.offsetLeft + r.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = k; } });
+  return best;
+}
+/* when the row settles outside the middle copy, jump by whole sets so it never runs out */
+function recentre() {
+  if (down) return;
+  const k = nearest(), copy = Math.floor(k / N);
+  if (copy === MID) return;
+  const target = MID * N + dataIdx(k), shift = offsetFor(target) - offsetFor(k);
+  row.style.scrollSnapType = "none";
+  row.scrollLeft += shift;
+  row.style.scrollSnapType = "";
+  setActive(target);
+}
+let raf = 0, settle = 0;
+row.addEventListener("scroll", () => {
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setActive(nearest()));
+  clearTimeout(settle); settle = setTimeout(recentre, 160);
+}, {passive: true});
+const center = k => row.scrollTo({left: offsetFor(Math.max(0, Math.min(reels.length - 1, k))), behavior: reduce ? "auto" : "smooth"});
+row.addEventListener("click", e => {
+  if (e.target.closest(".ig")) return;
+  const r = e.target.closest(".reel"); if (!r || dragged) return;
+  const k = +r.dataset.k;
+  if (k !== cur) center(k); else if (vid) vid.paused ? vid.play().catch(() => {}) : vid.pause();
+});
+$("#prev").addEventListener("click", () => center(cur - 1));
+$("#next").addEventListener("click", () => center(cur + 1));
+row.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); center(cur + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); center(cur - 1); } });
+$("#snd").addEventListener("click", e => {
+  muted = !muted; if (vid) { vid.muted = muted; vid.play().catch(() => {}); }
+  e.currentTarget.setAttribute("aria-pressed", String(!muted)); e.currentTarget.textContent = muted ? "Sound on" : "Sound off";
+});
+/* mouse drag to slide on desktop */
+let down = false, dragged = false, sx = 0, sl = 0;
+row.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.target.closest(".ig")) return; down = true; dragged = false; sx = e.clientX; sl = row.scrollLeft; row.style.scrollSnapType = "none"; });
+addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) dragged = true; row.scrollLeft = sl - dx; });
+addEventListener("pointerup", () => { if (!down) return; down = false; row.style.scrollSnapType = ""; center(nearest()); setTimeout(() => { dragged = false; }, 0); });
+const rowObs = new IntersectionObserver(([e]) => { rowVisible = e.isIntersecting; if (!vid) return; rowVisible && !reduce ? vid.play().catch(() => {}) : vid.pause(); }, {threshold: .35});
+rowObs.observe(row);
+const START = MID * N + 2;
+setActive(START);
+const place = () => { row.style.scrollSnapType = "none"; row.scrollLeft = offsetFor(cur); row.style.scrollSnapType = ""; };
+requestAnimationFrame(place);
+const rowRO = new ResizeObserver(() => { if (!down) place(); }); rowRO.observe(row);
+
+/* ---------- long form ---------- */
+const clients = ["All", "Red Bull", "Ari Bikes", "ENVE", "Other"];
+let filter = "All";
+const thumb = f => f.poster || `media/yt-${f.yt}.jpg`;
+function renderFilms() {
+  $("#chips").innerHTML = clients.map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === filter}">${esc(c === "Other" ? "More" : c)}</button>`).join("");
+  const list = FILMS.map((f, i) => ({f, i})).filter(({f}) => filter === "All" || f.client === filter);
+  $("#films").innerHTML = list.map(({f, i}, k) => `
+    <button class="film${k === 0 && list.length % 2 ? " big" : ""}" type="button" data-f="${i}" aria-label="Watch ${esc(f.title)}">
+      <div class="pic">${k === 0 && f.file ? `<video class="auto" src="${esc(f.file)}" poster="${esc(f.poster)}" muted loop playsinline preload="metadata"></video><span class="live">Preview playing</span>` : `<img src="${esc(thumb(f))}" alt="" loading="lazy">`}<span class="play"></span></div>
+      <div class="meta"><span class="who"><span class="dot" style="background:${COLORS[f.client] || COLORS.Other}"></span>${esc(f.who || f.client)}</span><h3>${esc(f.title)}</h3></div>
+      <p>${esc(f.desc)}</p>
+    </button>`).join("");
+  const auto = $("#films video.auto");
+  if (auto) autoObs.observe(auto);
+}
+const autoObs = new IntersectionObserver(es => es.forEach(e => { if (reduce) return; e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), {threshold: .4});
+$("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { filter = b.dataset.c; renderFilms(); } });
+renderFilms();
+
+/* ---------- stills ---------- */
+$("#masonry").innerHTML = STILLS.map((s, i) => `<button type="button" data-s="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(s.src)}" width="${s.w}" height="${s.h}" alt="Photo by Ethan Bradshaw" loading="lazy" decoding="async"></button>`).join("");
+
+/* ---------- lightbox ---------- */
+const lb = $("#lb");
+function open(m, b) { if (vid) vid.pause(); document.querySelectorAll("video.auto").forEach(v => v.pause()); $("#lbM").innerHTML = m; $("#lbB").innerHTML = b; lb.showModal ? lb.showModal() : lb.setAttribute("open", ""); }
+lb.addEventListener("close", () => { $("#lbM").innerHTML = ""; if (vid && rowVisible && !reduce) vid.play().catch(() => {}); const a = $("#films video.auto"); if (a && !reduce && a.getBoundingClientRect().top < innerHeight) a.play().catch(() => {}); });
+$("#lbX").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+$("#films").addEventListener("click", e => {
+  const b = e.target.closest("[data-f]"); if (!b) return;
+  const f = FILMS[+b.dataset.f];
+  open(f.yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.yt)}?autoplay=1&rel=0" title="${esc(f.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>` : `<video class="wide" src="${esc(f.file)}" poster="${esc(f.poster)}" controls autoplay playsinline></video>`,
+    `<div><b>${esc(f.title)}</b><p>${esc(f.desc)}</p><p>${esc(f.who || f.client)} · ${esc(f.role)}</p></div>${f.yt ? `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(f.yt)}" rel="noopener" style="color:#fff">Watch on YouTube</a>` : ""}`);
+});
+$("#masonry").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) open(`<img src="${esc(STILLS[+b.dataset.s].src)}" alt="Photo by Ethan Bradshaw">`, ""); });
+
+/* ---------- contact ---------- */
+$("#copy").addEventListener("click", async e => {
+  const t = e.currentTarget;
+  try { await navigator.clipboard.writeText($("#mail").textContent); t.textContent = "Copied"; } catch (err) { t.textContent = "Select the address to copy"; }
+  setTimeout(() => { t.textContent = "Copy email"; }, 2200);
+});
+$("#yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
