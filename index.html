@@ -105,7 +105,7 @@ h2.cap{font-size:clamp(46px,7vw,108px)}
 /* stills (from V1) */
 .stills{background:#ffffff;color:var(--ink)}
 .stills .head p{color:var(--soft)}
-.masonry{columns:4 240px;column-gap:14px}
+.masonry{display:flex;gap:14px;align-items:flex-start}.masonry .col{flex:1 1 0;min-width:0}
 .masonry button{all:unset;display:block;margin:0 0 14px;break-inside:avoid;cursor:zoom-in;border-radius:4px;overflow:hidden}
 .masonry button:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
 .masonry img{width:100%;height:auto;transition:transform .5s}
@@ -142,7 +142,7 @@ dialog::backdrop{background:#000e}
 .ver a[aria-current=page]{background:#fff;color:#111}
 
 @media(max-width:980px){.hero .in{grid-template-columns:minmax(0,1fr)}.chap{overflow-x:auto}.about .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.nav a:not(.mark){padding:9px 8px;font-size:12px}.nav .hide{display:none}.chap a{width:180px;flex:none}.hero .in{bottom:60px}.row{--w:52vw}.films{grid-template-columns:minmax(0,1fr)}.film.big .pic{aspect-ratio:16/9}.masonry{columns:2}dl div{grid-template-columns:minmax(0,1fr);gap:2px}footer{padding-bottom:64px}}
+@media(max-width:640px){.nav a:not(.mark){padding:9px 8px;font-size:12px}.nav .hide{display:none}.chap a{width:180px;flex:none}.hero .in{bottom:60px}.row{--w:52vw}.films{grid-template-columns:minmax(0,1fr)}.film.big .pic{aspect-ratio:16/9}dl div{grid-template-columns:minmax(0,1fr);gap:2px}footer{padding-bottom:64px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -380,7 +380,27 @@ $("#chips").addEventListener("click", e => { const b = e.target.closest(".chip")
 renderFilms();
 
 /* ---------- stills ---------- */
-$("#masonry").innerHTML = STILLS.map((s, i) => `<button type="button" data-s="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(s.src)}" width="${s.w}" height="${s.h}" alt="Photo by Ethan Bradshaw" loading="lazy" decoding="async"></button>`).join("");
+// Stills: fill columns left to right, each photo going to the shortest column,
+// so the grid reads in the same order as the old site.
+const still = (s, i) => `<button type="button" data-s="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(s.src)}" width="${s.w}" height="${s.h}" alt="Photo by Ethan Bradshaw" loading="lazy" decoding="async"></button>`;
+const mas = $("#masonry");
+let masCols = 0;
+const layoutStills = () => {
+  const w = mas.clientWidth;
+  const n = w <= 640 ? 2 : Math.max(1, Math.min(4, Math.floor((w + 14) / 254)));
+  if (n === masCols) return;
+  masCols = n;
+  const cols = Array.from({length: n}, () => ({h: 0, html: []}));
+  STILLS.forEach((s, i) => {
+    const c = cols.reduce((a, b) => b.h < a.h ? b : a);
+    c.html.push(still(s, i));
+    c.h += s.h / s.w;
+  });
+  mas.innerHTML = cols.map(c => `<div class="col">${c.html.join("")}</div>`).join("");
+};
+layoutStills();
+const masRO = new ResizeObserver(layoutStills);
+masRO.observe(mas);
 
 /* ---------- lightbox ---------- */
 const lb = $("#lb");
