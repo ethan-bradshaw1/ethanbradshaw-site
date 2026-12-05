@@ -387,7 +387,7 @@ const mas = $("#masonry");
 let masCols = 0;
 const layoutStills = () => {
   const w = mas.clientWidth;
-  const n = w <= 640 ? 2 : Math.max(1, Math.min(4, Math.floor((w + 14) / 254)));
+  const n = w <= 640 ? 2 : Math.max(1, Math.min(3, Math.floor((w + 14) / 254)));
   if (n === masCols) return;
   masCols = n;
   const cols = Array.from({length: n}, () => ({h: 0, html: []}));
