@@ -250,7 +250,7 @@ const SOCIAL = [
 ];
 const COLORS = {"Red Bull":"var(--sand)","Ari Bikes":"#5f7a3a","ENVE":"#33506b","Other":"#8a6a3a"};
 const FILMS = [
-  {title:"40 Years of Red Bull", client:"Red Bull", role:"Production, edit producer, motion graphics producer", poster:"media/lf-7d51133b.jpg", file:"media/40-years-of-red-bull.mp4", desc:"Celebrating 40 years of selling cans: the best moments in Red Bull's history, from the very first can sold in Austria to a global brand selling billions worldwide."},
+  {title:"40 Years of Red Bull", client:"Red Bull", role:"Production, edit producer, motion graphics producer", poster:"media/lf-7d51133b.jpg", file:"media/40-years-of-red-bull.mp4", hls:"media/40years/master.m3u8", desc:"Celebrating 40 years of selling cans: the best moments in Red Bull's history, from the very first can sold in Austria to a global brand selling billions worldwide."},
   {title:"Nebo Peak launch", client:"Ari Bikes", role:"Film, edit, production", yt:"I7KhapmWj50", desc:"Launch video for the all-new Nebo Peak, a lightweight all-mountain and trail e-bike."},
   {title:"MOG: the Mother of Gravel", client:"ENVE", role:"Film, edit, production", yt:"n5q_1--D3Os", desc:"Part of the launch campaign for ENVE's first gravel bike, proving the MOG is the most versatile gravel bike on the market."},
   {title:"Tetris in the Sky", client:"Red Bull", role:"Production, edit producer", poster:"media/lf-9781c287.jpg", file:"media/lf-9781c287.mp4", desc:"Documentary. Drone expert Kris Vloemans explains the challenges of creating the first official live playable Tetris game in the sky for the Red Bull Tetris World Final in Dubai."},
@@ -404,15 +404,29 @@ masRO.observe(mas);
 
 /* ---------- lightbox ---------- */
 const lb = $("#lb");
+// Full-length hosted films stream in HD pieces (HLS). Safari plays them natively;
+// other browsers use hls.js, loaded the first time a film opens.
+let hls = null;
+const loadHls = () => window.Hls ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "js/hls.light.min.js"; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
+function playHls(v, src) {
+  if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = src; v.play().catch(() => {}); return; }
+  loadHls().then(() => {
+    if (!window.Hls || !Hls.isSupported() || !v.isConnected) return;
+    hls = new Hls({capLevelToPlayerSize: true});
+    hls.loadSource(src); hls.attachMedia(v);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}));
+  }).catch(() => {});
+}
 function open(m, b) { if (vid) vid.pause(); document.querySelectorAll("video.auto").forEach(v => v.pause()); $("#lbM").innerHTML = m; $("#lbB").innerHTML = b; lb.showModal ? lb.showModal() : lb.setAttribute("open", ""); }
-lb.addEventListener("close", () => { $("#lbM").innerHTML = ""; if (vid && rowVisible && !reduce) vid.play().catch(() => {}); const a = $("#films video.auto"); if (a && !reduce && a.getBoundingClientRect().top < innerHeight) a.play().catch(() => {}); });
+lb.addEventListener("close", () => { if (hls) { hls.destroy(); hls = null; } $("#lbM").innerHTML = ""; if (vid && rowVisible && !reduce) vid.play().catch(() => {}); const a = $("#films video.auto"); if (a && !reduce && a.getBoundingClientRect().top < innerHeight) a.play().catch(() => {}); });
 $("#lbX").addEventListener("click", () => lb.close());
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 $("#films").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if (!b) return;
   const f = FILMS[+b.dataset.f];
-  open(f.yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.yt)}?autoplay=1&rel=0" title="${esc(f.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>` : `<video class="wide" src="${esc(f.file)}" poster="${esc(f.poster)}" controls autoplay playsinline></video>`,
+  open(f.yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.yt)}?autoplay=1&rel=0" title="${esc(f.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>` : (f.hls ? `<video class="wide" id="hlsv" poster="${esc(f.poster)}" controls autoplay playsinline></video>` : `<video class="wide" src="${esc(f.file)}" poster="${esc(f.poster)}" controls autoplay playsinline></video>`),
     `<div><b>${esc(f.title)}</b><p>${esc(f.desc)}</p><p>${esc(f.who || f.client)} · ${esc(f.role)}</p></div>${f.yt ? `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(f.yt)}" rel="noopener" style="color:#fff">Watch on YouTube</a>` : ""}`);
+  if (f.hls) playHls($("#hlsv"), f.hls);
 });
 $("#masonry").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) open(`<img src="${esc(STILLS[+b.dataset.s].src)}" alt="Photo by Ethan Bradshaw">`, ""); });
 
