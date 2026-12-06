@@ -45,9 +45,9 @@ h2.cap{font-size:clamp(46px,7vw,108px)}
 /* hero (from V4) */
 .hero{position:relative;height:min(100svh,940px);min-height:600px;color:var(--cream);overflow:hidden;background:var(--night)}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.snd{all:unset;position:absolute;z-index:2;top:clamp(84px,9vw,104px);right:max(4vw,16px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#00000066;backdrop-filter:blur(8px);color:var(--cream);font-size:14px;cursor:pointer}
-.snd:hover{background:#000000a0}.snd:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
-.snd svg{width:20px;height:20px}.snd .on{display:none}.snd[aria-pressed=true] .on{display:inline}.snd[aria-pressed=true] .off{display:none}
+.hsnd{all:unset;position:absolute;z-index:2;top:clamp(84px,9vw,104px);right:max(4vw,16px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#00000066;backdrop-filter:blur(8px);color:var(--cream);font-size:14px;cursor:pointer}
+.hsnd:hover{background:#000000a0}.hsnd:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.hsnd svg{width:20px;height:20px}.hsnd .on{display:none}.hsnd[aria-pressed=true] .on{display:inline}.hsnd[aria-pressed=true] .off{display:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0000 60%),linear-gradient(#0000 55%,#000c)}
 .hero .in{position:absolute;z-index:1;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .hero h1{font-size:clamp(56px,9vw,150px);line-height:1.12}
@@ -159,7 +159,7 @@ dialog::backdrop{background:#000e}
 
 <header class="hero" id="top">
   <video id="heroV" src="media/banner.mp4" poster="media/banner.jpg" muted loop playsinline autoplay></video>
-  <button type="button" class="snd" id="heroSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sound on</span></button>
+  <button type="button" class="hsnd" id="heroSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sound on</span></button>
   <div class="in">
     <div>
       <h1 class="cap">Ethan<br>Bradshaw</h1>
