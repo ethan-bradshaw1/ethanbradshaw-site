@@ -425,6 +425,9 @@ function playHls(v, src) {
 const heroV = $("#heroV"), heroSnd = $("#heroSnd");
 const heroSound = on => { heroV.muted = !on; heroSnd.setAttribute("aria-pressed", on); heroSnd.querySelector("span").textContent = on ? "Sound off" : "Sound on"; if (on) heroV.play().catch(() => {}); };
 heroSnd.addEventListener("click", () => heroSound(heroV.muted));
+// Turn the banner sound off once the banner has scrolled out of view.
+const heroIO = new IntersectionObserver(es => { if (!es[0].isIntersecting && !heroV.muted) heroSound(false); }, {threshold: 0});
+heroIO.observe($("#top"));
 function open(m, b) { heroSound(false); if (vid) vid.pause(); document.querySelectorAll("video.auto").forEach(v => v.pause()); $("#lbM").innerHTML = m; $("#lbB").innerHTML = b; lb.showModal ? lb.showModal() : lb.setAttribute("open", ""); }
 lb.addEventListener("close", () => { if (hls) { hls.destroy(); hls = null; } $("#lbM").innerHTML = ""; if (vid && rowVisible && !reduce) vid.play().catch(() => {}); const a = $("#films video.auto"); if (a && !reduce && a.getBoundingClientRect().top < innerHeight) a.play().catch(() => {}); });
 $("#lbX").addEventListener("click", () => lb.close());
