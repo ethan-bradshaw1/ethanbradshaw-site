@@ -463,7 +463,6 @@ $("#copy").addEventListener("click", async e => {
   setTimeout(() => { t.textContent = "Copy email"; }, 2200);
 });
 $("#yr").textContent = new Date().getFullYear();
-}
 /* opening animation */
 (async () => {
   const root = document.documentElement, hero = $("#top"), h1 = hero.querySelector("h1"), last = h1.querySelector(".last");
@@ -485,6 +484,7 @@ $("#yr").textContent = new Date().getFullYear();
   await pause(900);
   finish();
 })();
+}
 </script>
 </body>
 </html>
